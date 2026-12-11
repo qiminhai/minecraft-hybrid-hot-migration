@@ -30,10 +30,6 @@ flowchart TD
     style Pi fill:#14281d,stroke:#4ade80,stroke-width:2px,color:#f8fafc
     style PC fill:#2e1d14,stroke:#fb923c,stroke-width:2px,color:#f8fafc
 ```
--------------------------------------------------------------+
-```
-
----
 
 ## 3. 新增自動化模組生態與資安防護機制 (Automated Mod Ecosystem & Security)
 1. **AI 自動繁體中文漢化與全服資源包分發 (Automated Localization Resource Pack)**：
