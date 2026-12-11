@@ -18,23 +18,10 @@ To balance 24/7 availability with high-performance computing for modded Minecraf
 ```mermaid
 flowchart TD
     Client["<b>外部玩家客戶端 / External Clients</b><br/>Fabric 1.21.1 • your-domain.duckdns.org:25565"]
-    
-    subgraph Pi["<b>Raspberry Pi 4 (YOUR_PI_IP) — 常駐閘道 Gateway</b>"]
-        direction TB
-        P1["• OS: Raspbian (ARM64) + SSD (/mnt/ssd/minecraft)"]
-        P2["• nftables 動態封包轉發 (25565 → 25565 / 25566)"]
-        P3["• 24H 節能配置 (3人上限 / 視距6 / 模擬距離5)"]
-        P4["• journalctl 即時串流監聽 & 自動故障轉移守護 (Failover)"]
-        P5["• Apache2 純靜態安全模組下載中心 (/mods/index.html)"]
-    end
 
-    subgraph PC["<b>Aorus Ryzen 9 7900X (YOUR_PC_IP) — 運算節點 Compute</b>"]
-        direction TB
-        C1["• OS: Windows 11 + Java 21 (Generational ZGC)"]
-        C2["• 獨立本地高速工作區 (Port 25566, 避開 session.lock 衝突)"]
-        C3["• 高效能配置 (10人上限 / 視距12 / 模擬距離10)"]
-        C4["• FileSystemWatcher 背景即時監控與增量模組同步"]
-    end
+    Pi["<b>Raspberry Pi 4 (YOUR_PI_IP) — 常駐閘道 Gateway</b><br/>• OS: Raspbian (ARM64) + SSD (/mnt/ssd/minecraft)<br/>• nftables 動態封包轉發 (25565 → 25565 / 25566)<br/>• 24H 節能配置 (3人上限 / 視距6 / 模擬距離5)<br/>• journalctl 即時串流監聽 & 自動故障轉移守護 (Failover)<br/>• Apache2 純靜態安全模組下載中心 (/mods/index.html)"]
+
+    PC["<b>Aorus Ryzen 9 7900X (YOUR_PC_IP) — 運算節點 Compute</b><br/>• OS: Windows 11 + Java 21 (Generational ZGC)<br/>• 獨立本地高速工作區 (Port 25566, 避開 session.lock 衝突)<br/>• 高效能配置 (10人上限 / 視距12 / 模擬距離10)<br/>• FileSystemWatcher 背景即時監控與增量模組同步"]
 
     Client -- "TCP/UDP 25565" --> Pi
     Pi <== "1. Wake-on-LAN 喚醒 / SSH 遠端控制<br/>2. Two-Phase 兩階段增量存檔鏡像同步<br/>3. Native /transfer 零斷線無縫轉移<br/>4. FileSystemWatcher 自動模組同步" ==> PC
