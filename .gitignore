@@ -1,0 +1,6 @@
+*.key
+*.pem
+id_ed25519*
+*.jar
+world/
+logs/
