@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【進擊的巨人】帕拉迪島調查兵團</title>
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="stylesheet" href="style.css?v=4">
+<style>
+.skin-box { margin-top: 14px; }
+.skin-card {
+  background: linear-gradient(160deg, rgba(28, 25, 34, 0.92) 0%, rgba(15, 17, 24, 0.96) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-left: 3px solid #eab308;
+  padding: 14px 16px;
+  border-radius: 5px;
+  margin-bottom: 12px;
+  line-height: 1.65;
+  font-size: 0.92em;
+}
+.skin-card h3 { margin: 0 0 8px; color: #fde047; font-size: 1.02em; }
+.cmd-block {
+  position: relative;
+  background: #07090e;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 5px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-family: Consolas, monospace;
+  font-size: 0.82em;
+  color: #e2e8f0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.ref-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.ref-btn {
+  display: inline-block;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  color: #fef08a;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.86em;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+.ref-btn:hover { background: #d4af37; color: #090d16; }
+
+details.skin-card { padding: 0; overflow: hidden; }
+details.skin-card > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 13px 16px;
+  font-weight: 700;
+  color: #fde047;
+  font-size: 1.02em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+  transition: background 0.15s;
+}
+details.skin-card > summary::-webkit-details-marker { display: none; }
+details.skin-card > summary:hover { background: rgba(212, 175, 55, 0.08); }
+details.skin-card > summary::after {
+  content: "▼ 展開";
+  font-size: 0.78em;
+  color: #eab308;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(212, 175, 55, 0.1);
+}
+details.skin-card[open] > summary::after {
+  content: "▲ 收合";
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(220, 38, 38, 0.15);
+}
+.skin-body {
+  padding: 0 16px 14px;
+  border-top: 1px dashed rgba(212, 175, 55, 0.2);
+  padding-top: 12px;
+}
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <img src="favicon.png?v=2" width="68" height="68" style="border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.6);" alt="自由之翼">
+  <div>
+    <h1>帕拉迪島調查兵團 — 資訊與補給中心</h1>
+    <div class="motto">⚔️ 心臓を捧げよ！献出心臟吧！ • Minecraft Fabric 1.21.1<span class="jp-quote">「その日、人類は思い出した……ヤツらに支配されていた恐怖を」— パラディ島調査兵団</span></div>
+  </div>
+</div>
+
+<div class="status-card">
+  <div>
+    <span class="dot" id="dot"></span><strong id="st">偵測中...</strong>
+    <span class="badge" id="nd">--</span>
+    <div id="pl" style="margin-top:8px;"></div>
+  </div>
+  <div style="text-align:right;">
+    <small style="color:#9ca3af;">生存兵団員 // ONLINE</small>
+    <div style="font-size:1.35em;font-weight:bold;color:#4ade80;" id="cnt">- / -</div>
+  </div>
+</div>
+
+<div class="ip-bar">
+  <div>座標リンク先 (SERVER IP)：<code style="font-size:1.05em;">your-server.duckdns.org</code></div>
+  <button class="btn" onclick="cp()">📋 座標コピー</button>
+</div>
+
+
+<div class="box rank-hub"><div class="rank-header"><div class="rank-title"><span>⚔️</span><span>調査兵団・巨人駆逐戦功榜</span><span class="jp-badge">TITAN SLAYER RANKING</span></div><div class="rank-sub">「心臓を捧げよ！」— 戰功與生存狀態即時同步</div></div><div id="integrated-leaderboard" class="rank-grid">⚡ 讀取戰績中...</div></div>
+<h2><img src="emblems/emblem1.jpeg" class="aot-emblem" style="border-radius:6px;object-fit:cover;">1. 調查兵團入伍簡介與立體機動攻略<span class="jp-sub">【第一作戦：壁外調査と立体機動】</span></h2>
+<div class="box">
+  <p style="margin-top:0;">本服採用<strong>雙主機智慧熱遷移架構</strong>（平日 24H 節能掛機，團戰可無縫切換至 Ryzen 9 7900X 高效能主機）。</p>
+  <div class="grid">
+    <div class="g-item"><h3>⚓ 前往帕拉迪島</h3>主世界探索尋找「<strong>碼頭傳送門遺跡</strong>」進入帕拉迪島（三道城牆與巨木森林）；島內尋找「<strong>返回石柱</strong>」可傳回主世界。</div>
+    <div class="g-item"><h3>🪝 立體機動 (ODM)</h3>背包備妥刀刃後按 <kbd>R</kbd> 裝填；準心對準方塊按 <kbd>G</kbd> / <kbd>H</kbd> 射出錨鉤，<kbd>A</kbd>/<kbd>D</kbd> 環繞擺盪，<kbd>空白鍵</kbd> 噴射瓦斯瞄準後頸一擊必殺。</div>
+    <div class="g-item"><h3>💉 繼承九大巨人</h3>用空針筒抽取無垢巨人「脊髓液」，對帶粒子特效的特殊村民潛行右鍵注射（或自注後吃掉村民）即可繼承進擊／超大型巨人之力。</div>
+    <div class="g-item"><h3>⚡ 巨人變身與切換</h3>按 <kbd>B</kbd> 化身巨人（再按 <kbd>B</kbd> 後頸探頭、<kbd>Shift</kbd> 解除），<kbd>X</kbd>/<kbd>C</kbd>/<kbd>V</kbd> 施放技能。聊天室打 <code>servertoaorus</code> 可喚醒高效能主機。</div>
+  </div>
+</div>
+
+<h2><img src="emblems/emblem2.jpeg" class="aot-emblem" style="border-radius:6px;object-fit:cover;">2. 兵團必裝模組（放入 <code style="color:#93c5fd;">%appdata%\.minecraft\mods</code><button class="copy-path-btn" onclick="cpPath(this)">📋 複製路徑</button>）<span class="jp-sub">【第二補給：兵団制式装備】</span></h2>
+<div class="box">
+  <ul>
+<li><div><span class="tag-r">必裝</span><a class="link" href="server/PlayerAnimationLibFabric-1.1.6+mc.1.21.1.jar" download>PlayerAnimationLibFabric-1.1.6+mc.1.21.1.jar</a></div><a class="dl" href="server/PlayerAnimationLibFabric-1.1.6+mc.1.21.1.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-r">必裝</span><a class="link" href="server/aaa_particles-fabric-1.21.1-2.2.3.jar" download>aaa_particles-fabric-1.21.1-2.2.3.jar</a></div><a class="dl" href="server/aaa_particles-fabric-1.21.1-2.2.3.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-r">必裝</span><a class="link" href="server/dannys-aot-2.6.0.jar" download>dannys-aot-2.6.0.jar</a></div><a class="dl" href="server/dannys-aot-2.6.0.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-r">必裝</span><a class="link" href="server/fabric-api-0.116.19+1.21.1.jar" download>fabric-api-0.116.19+1.21.1.jar</a></div><a class="dl" href="server/fabric-api-0.116.19+1.21.1.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-r">必裝</span><a class="link" href="server/fabrictailor-2.5.0.jar" download>fabrictailor-2.5.0.jar</a></div><a class="dl" href="server/fabrictailor-2.5.0.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-r">必裝</span><a class="link" href="server/ferritecore-7.0.3-fabric.jar" download>ferritecore-7.0.3-fabric.jar</a></div><a class="dl" href="server/ferritecore-7.0.3-fabric.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-r">必裝</span><a class="link" href="server/geckolib-fabric-1.21.1-4.9.6.jar" download>geckolib-fabric-1.21.1-4.9.6.jar</a></div><a class="dl" href="server/geckolib-fabric-1.21.1-4.9.6.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-r">必裝</span><a class="link" href="server/iris-fabric-1.8.14-beta.1+mc1.21.1.jar" download>iris-fabric-1.8.14-beta.1+mc1.21.1.jar</a></div><a class="dl" href="server/iris-fabric-1.8.14-beta.1+mc1.21.1.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-r">必裝</span><a class="link" href="server/lithium-fabric-0.15.4+mc1.21.1.jar" download>lithium-fabric-0.15.4+mc1.21.1.jar</a></div><a class="dl" href="server/lithium-fabric-0.15.4+mc1.21.1.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-r">必裝</span><a class="link" href="server/player-animation-lib-fabric-2.0.4+1.21.1.jar" download>player-animation-lib-fabric-2.0.4+1.21.1.jar</a></div><a class="dl" href="server/player-animation-lib-fabric-2.0.4+1.21.1.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-r">必裝</span><a class="link" href="server/sodium-fabric-0.8.15+mc1.21.1.jar" download>sodium-fabric-0.8.15+mc1.21.1.jar</a></div><a class="dl" href="server/sodium-fabric-0.8.15+mc1.21.1.jar" download>⬇ 下載</a></li>
+  </ul>
+</div>
+
+<h2><img src="emblems/emblem3.jpeg" class="aot-emblem" style="border-radius:6px;object-fit:cover;">3. 純客戶端視覺補強（自由選裝）<span class="jp-sub">【第三観測：立体視覚拡張】</span></h2>
+<div class="box">
+  <ul>
+<li><div><span class="tag-o">選裝</span><a class="link" href="client_only/DistantHorizons-3.4.1-1.21.1-fabric-neoforge.jar" download>DistantHorizons-3.4.1-1.21.1-fabric-neoforge.jar</a></div><a class="dl" href="client_only/DistantHorizons-3.4.1-1.21.1-fabric-neoforge.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-o">選裝</span><a class="link" href="client_only/camerautils-fabric-1.21.1-1.0.16.jar" download>camerautils-fabric-1.21.1-1.0.16.jar</a></div><a class="dl" href="client_only/camerautils-fabric-1.21.1-1.0.16.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-o">選裝</span><a class="link" href="client_only/dynamiccrosshair-9.11+1.21.1-fabric.jar" download>dynamiccrosshair-9.11+1.21.1-fabric.jar</a></div><a class="dl" href="client_only/dynamiccrosshair-9.11+1.21.1-fabric.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-o">選裝</span><a class="link" href="client_only/modmenu-11.0.5.jar" download>modmenu-11.0.5.jar</a></div><a class="dl" href="client_only/modmenu-11.0.5.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-o">選裝</span><a class="link" href="client_only/placeholder-api-2.4.2+1.21.jar" download>placeholder-api-2.4.2+1.21.jar</a></div><a class="dl" href="client_only/placeholder-api-2.4.2+1.21.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-o">選裝</span><a class="link" href="client_only/xaerominimap-fabric-1.21.1-26.6.0.jar" download>xaerominimap-fabric-1.21.1-26.6.0.jar</a></div><a class="dl" href="client_only/xaerominimap-fabric-1.21.1-26.6.0.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-o">選裝</span><a class="link" href="client_only/xaeroworldmap-fabric-1.21.1-1.47.0.jar" download>xaeroworldmap-fabric-1.21.1-1.47.0.jar</a></div><a class="dl" href="client_only/xaeroworldmap-fabric-1.21.1-1.47.0.jar" download>⬇ 下載</a></li>
+<li><div><span class="tag-o">選裝</span><a class="link" href="client_only/yet_another_config_lib_v3-3.8.2+1.21.1-fabric.jar" download>yet_another_config_lib_v3-3.8.2+1.21.1-fabric.jar</a></div><a class="dl" href="client_only/yet_another_config_lib_v3-3.8.2+1.21.1-fabric.jar" download>⬇ 下載</a></li>
+  </ul>
+</div>
+
+<h2><img src="emblems/emblem4.jpeg" class="aot-emblem" style="border-radius:6px;object-fit:cover;">4. 調查兵團繁體中文漢化資源包<span class="jp-sub">【第四記録：エルディア古文書】</span></h2>
+<div class="box">
+  <ul>
+    <li><div><span class="tag-o">漢化包</span><a class="link" href="../AOT_zh_TW.zip" download>AOT_zh_TW.zip（進擊的巨人繁體中文語言包）</a></div><a class="dl" href="../AOT_zh_TW.zip" download>⬇ 下載</a></li>
+  </ul>
+</div>
+
+<h2><img src="emblems/emblem1.jpeg" class="aot-emblem" style="border-radius:6px;object-fit:cover;">5. 隊員頭像與 /skin 換裝指南<span class="jp-sub">【第五指令：外見偽装と隊員識別】</span></h2>
+<div class="box skin-box">
+  <div class="skin-card"><h3>🛡️ 自動保底機制（零操作）</h3>網頁內建自動容錯（抓不到專屬頭像時會自動顯示 32x32 像素 Steve 頭像，不會破圖）。有正版帳號或 LittleSkin 皮膚的隊友上線後，系統會自動嘗試同步頭像。</div>
+
+  <details class="skin-card" open><summary>⚔️ 遊戲內 /skin 換裝指令（支援離線帳號，免裝客戶端模組）</summary><div class="skin-body">伺服器端已配置換膚支援（如 Fabric Tailor），隊友進服後可在聊天室輸入：
+    <div class="cmd-block">/skin set player <正版玩家ID>
+/skin set url "<皮膚PNG直連網址>"
+/skin clear</div>
+    <small style="color:#9ca3af;">註：換膚完成後，在瀏覽器按 <kbd>Ctrl</kbd> + <kbd>F5</kbd> 強制重新整理即可看到最新頭像。</small></div></details>
+
+  <div class="skin-card"><h3>🛠️ 管理員手動裁切上傳隊友頭像（Windows PowerShell）</h3>若離線隊友提供本機 <code>.png</code> 皮膚檔，管理員可在 Windows PowerShell 執行以下指令（將 <code>朋友的遊戲ID</code> 與 <code>皮膚路徑</code> 替換後執行）：
+    <details style="margin-top:8px;"><summary style="cursor:pointer;color:#fde047;font-weight:700;font-size:0.9em;user-select:none;">📜 展開 / 收合 PowerShell 裁切上傳指令</summary><div class="cmd-block" id="ps-skin-cmd">$PlayerName = "朋友的遊戲ID"
+$SkinFile = "C:\路徑\朋友的皮膚.png"
+$OutPng = "$env:TEMP\$PlayerName.png"
+Add-Type -AssemblyName System.Drawing
+$src = [System.Drawing.Image]::FromFile($SkinFile)
+$bmp = New-Object System.Drawing.Bitmap(32, 32)
+$g = [System.Drawing.Graphics]::FromImage($bmp)
+$g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::NearestNeighbor
+$g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::Half
+$g.DrawImage($src, (New-Object System.Drawing.Rectangle(0,0,32,32)), (New-Object System.Drawing.Rectangle(8,8,8,8)), [System.Drawing.GraphicsUnit]::Pixel)
+if ($src.Height -ge 64) { $g.DrawImage($src, (New-Object System.Drawing.Rectangle(0,0,32,32)), (New-Object System.Drawing.Rectangle(40,8,8,8)), [System.Drawing.GraphicsUnit]::Pixel) }
+$g.Dispose(); $src.Dispose(); $bmp.Save($OutPng, [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
+scp $OutPng pi@192.168.1.10:/tmp/$PlayerName.png
+ssh pi@192.168.1.10 "sudo mv /tmp/$PlayerName.png /var/www/html/mods/avatars/$PlayerName.png && sudo chmod 644 /var/www/html/mods/avatars/$PlayerName.png"</div><button class="copy-path-btn" style="margin-left:0;" onclick="cpCmd(this)">📋 複製 PowerShell 裁切指令</button></details></div>
+
+  <div class="skin-card"><h3>🌐 常用皮膚與角色外觀參考網站</h3><div class="ref-links">
+      <a class="ref-btn" href="https://namemc.com/minecraft-skins" target="_blank" rel="noopener">NameMC 皮膚庫</a>
+      <a class="ref-btn" href="https://www.minecraftskins.com/" target="_blank" rel="noopener">The Skindex 皮膚網</a>
+      <a class="ref-btn" href="https://www.planetminecraft.com/skins/" target="_blank" rel="noopener">Planet Minecraft 皮膚</a>
+      <a class="ref-btn" href="https://skin.nova-skin.me/" target="_blank" rel="noopener">NovaSkin 皮膚編輯器</a>
+      <a class="ref-btn" href="https://littleskin.cn/" target="_blank" rel="noopener">LittleSkin 外置皮膚站</a></div>
+  </div>
+</div>
+<div id="titan-board">
+  <h3>【討伐巨人排行榜】</h3>
+  <div id="titan-list"><small style="color:#6b7280">載入討伐紀錄中...</small></div>
+</div>
+
+<script>
+function cpPath(btn){
+  navigator.clipboard.writeText("%appdata%\.minecraft\mods");
+  const old = btn.textContent;
+  btn.textContent = "✅ 已複製路徑！";
+  setTimeout(() => btn.textContent = old, 2000);
+}
+function cpCmd(btn){
+  const txt = document.getElementById("ps-skin-cmd").textContent;
+  navigator.clipboard.writeText(txt);
+  const old = btn.textContent;
+  btn.textContent = "✅ 已複製指令！";
+  setTimeout(() => btn.textContent = old, 2000);
+}
+function cp(){
+  navigator.clipboard.writeText("your-server.duckdns.org");
+  const b = document.querySelector(".btn");
+  b.textContent = "✅ 已複製！";
+  setTimeout(() => b.textContent = "📋 座標コピー", 2000);
+}
+async function load(){
+  try {
+    const d = await (await fetch("status.json?t=" + Date.now())).json();
+
+          const titans = Array.isArray(d.titans) ? d.titans : [];
+const b=document.getElementById("integrated-leaderboard");if(b){const s=new Set(d.players||[]),m=new Map(titans.map(x=>[x.name,Number(x.score||0)]));s.forEach(p=>{if(!m.has(p))m.set(p,0)});const l=[...m.entries()].map(([n,k])=>({n,k,o:s.has(n)})).sort((a,b)=>(b.k-a.k)||(b.o-a.o));b.innerHTML=l.length?l.map((p,i)=>{const r=i+1,c=r<=3&&p.k>0?`rank-${r}`:"",md=r===1&&p.k>0?"👑 #1":`#${r}`,tt=r===1&&p.k>0?"👑 人類最強・兵長級":r===2&&p.k>0?"⚔️ 調査兵団・分隊長":r===3&&p.k>0?"🔥 精銳班・主力剣士":p.k>=10?"🛡 壁外調査・老練兵士":"🌱 第104期・訓練兵",g=p.o?`<span class="online-indicator is-on" title="作戦行動中"></span>`:`<span class="online-indicator" title="兵舎待機中"></span>`;return`<div class="slayer-card ${c}"><div class="slayer-left"><div class="avatar-wrap"><span class="rank-medal">${md}</span><img src="avatars/${p.n}.png" onerror="this.onerror=null;this.src='avatars/default.png'">${g}</div><div class="slayer-info"><span class="slayer-name">${p.n}${p.k>=10?" <span style=\"font-size:.72em;background:rgba(220,38,38,.35);border:1px solid #facc15;color:#fde047;padding:1px 5px;border-radius:3px;margin-left:4px\">⚡ 智慧巨人討伐者</span>":""}</span><span class="slayer-title-tag">${tt}</span></div></div><div class="slayer-score-box"><div class="kill-count">${p.k}</div><div class="kill-unit">体駆逐 // SCORE</div></div></div>`}).join(""):"<div style='color:#9ca3af;font-size:.9em'>目前壁外平靜無波，尚無討伐戰績</div>"}
+if(document.getElementById("titan-list"))document.getElementById("titan-list").innerHTML = titans.length
+  ? titans.map((t, idx) => `<div class="t-row"><span>#${idx + 1} ${t.name}</span><strong>${t.score} 分</strong>`).join("")
+  : "<small style='color:#6b7280'>目前尚無討伐紀錄</small>";
+    document.getElementById("dot").className = "dot " + (d.online ? "on" : "off");
+    document.getElementById("st").textContent = d.online ? "伺服器在線運行中" : "維護或切換中";
+    document.getElementById("nd").textContent = d.node;
+    document.getElementById("cnt").textContent = d.now + " / " + d.max;
+    document.getElementById("pl").innerHTML = d.players.length
+      ? d.players.map(p => `<span class="p-avatar" data-name="${p}"><img src="avatars/${p}.png" onerror="this.onerror=null;this.src='avatars/default.png'"></span>`).join("")
+      : "<small style='color:#6b7280'>目前尚無隊員在線</small>";
+  } catch(e) {}
+}
+load();
+setInterval(load, 15000);
+</script>
+</body>
+</html>
