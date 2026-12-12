@@ -1,0 +1,42 @@
+import socket, struct, json, time
+
+def ping_server(ip, port, default_node):
+    s = socket.create_connection((ip, port), timeout=2)
+    host = ip.encode("utf-8")
+    data = b"\x00\x00" + struct.pack("B", len(host)) + host + struct.pack(">H", port) + b"\x01"
+    s.sendall(struct.pack("B", len(data)) + data)
+    s.sendall(b"\x01\x00")
+    def varint():
+        num = 0
+        for i in range(5):
+            b = s.recv(1)
+            if not b: break
+            num |= (b[0] & 0x7F) << (7 * i)
+            if not (b[0] & 0x80): break
+        return num
+    _ = varint(); _ = varint(); l = varint()
+    raw = b""
+    while len(raw) < l: raw += s.recv(l - len(raw))
+    s.close()
+    info = json.loads(raw.decode("utf-8"))
+    desc = str(info.get("description", ""))
+    node = "AORUS 7900X (高效能模式)" if ("AORUS" in desc or port == 25566) else default_node
+    pl = info.get("players", {})
+    return {"online": True, "node": node, "now": pl.get("online", 0), "max": pl.get("max", 0), "players": [p.get("name", "") for p in pl.get("sample", [])]}
+
+def query_mc():
+    # 1. 優先偵測 AORUS 7900X 高效能主機
+    try:
+        return ping_server("192.168.0.30", 25566, "AORUS 7900X (高效能模式)")
+    except Exception:
+        pass
+    # 2. 若 AORUS 關機，改偵測 Raspberry Pi 4
+    try:
+        return ping_server("127.0.0.1", 25565, "Raspberry Pi 4 (24H 節能掛機)")
+    except Exception:
+        return {"online": False, "node": "伺服器重啟或維護中", "now": 0, "max": 0, "players": []}
+
+while True:
+    with open("/var/www/html/mods/status.json", "w", encoding="utf-8") as f:
+        json.dump(query_mc(), f, ensure_ascii=False)
+    time.sleep(10)
