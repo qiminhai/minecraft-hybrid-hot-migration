@@ -19,8 +19,7 @@ def sync_player_avatar(player_name):
     if os.path.exists(out_file):
         return
 
-    # 1. 嘗試透過 Mojang 正版名稱 API 取得 UUID 與皮膚
-    try:
+    # 1. ?岫?? Mojang 甇???迂 API ?? UUID ???    try:
         u_req = urllib.request.urlopen(f"https://api.mojang.com/users/profiles/minecraft/{player_name}", timeout=3)
         uuid_str = json.loads(u_req.read().decode("utf-8")).get("id")
         if uuid_str:
@@ -35,8 +34,7 @@ def sync_player_avatar(player_name):
     except Exception:
         pass
 
-    # 2. 嘗試從 LittleSkin 外置皮膚站抓取
-    try:
+    # 2. ?岫敺?LittleSkin 憭蔭?株?蝡???    try:
         csl_req = urllib.request.urlopen(f"https://littleskin.cn/csl/{player_name}.json", timeout=3)
         skins = json.loads(csl_req.read().decode("utf-8")).get("skins", {})
         if skins:
@@ -46,3 +44,4 @@ def sync_player_avatar(player_name):
             return
     except Exception:
         pass
+

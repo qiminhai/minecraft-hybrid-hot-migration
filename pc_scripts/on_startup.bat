@@ -17,7 +17,7 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 timeout /t 5 /nobreak >nul
-robocopy "\\<PI_IP>\nas\minecraft\world\playerdata" "<PC_SERVER_DIR>\world\playerdata" /MIR /R:2 /W:1 /NP
+robocopy "\\<PI_IP>\nas\minecraft\world\playerdata" "<PC_SERVER_DIR>\world\playerdata" /MIR /Z /R:3 /W:1 /NP
 ssh -i "<YOUR_SSH_KEY_PATH>" -o ConnectTimeout=10 -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL <PI_USER>@<PI_IP> "~/minecraft_switch.sh handoff_to_pc"
 timeout /t 3 /nobreak >nul
 if exist "C:\mc_scripts\replay_chat.ps1" powershell -ExecutionPolicy Bypass -File "C:\mc_scripts\replay_chat.ps1" -Action import

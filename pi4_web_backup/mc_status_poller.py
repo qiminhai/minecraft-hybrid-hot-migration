@@ -20,23 +20,23 @@ def ping_server(ip, port, default_node):
     s.close()
     info = json.loads(raw.decode("utf-8"))
     desc = str(info.get("description", ""))
-    node = "AORUS 7900X (高效能模式)" if ("AORUS" in desc or port == 25566) else default_node
+    node = "AORUS 7900X (擃??賣芋撘?" if ("AORUS" in desc or port == 25566) else default_node
     pl = info.get("players", {})
     return {"online": True, "node": node, "now": pl.get("online", 0), "max": pl.get("max", 0), "players": [p.get("name", "") for p in pl.get("sample", [])]}
 
 def query_mc():
-    # 1. 優先偵測 AORUS 7900X 高效能主機
-    try:
-        return ping_server("192.168.0.30", 25566, "AORUS 7900X (高效能模式)")
+    # 1. ?芸??菜葫 AORUS 7900X 擃??賭蜓璈?    try:
+        return ping_server("192.168.X.X", 25566, "AORUS 7900X (擃??賣芋撘?")
     except Exception:
         pass
-    # 2. 若 AORUS 關機，改偵測 Raspberry Pi 4
+    # 2. ??AORUS ??嚗?菜葫 Raspberry Pi 4
     try:
-        return ping_server("127.0.0.1", 25565, "Raspberry Pi 4 (24H 節能掛機)")
+        return ping_server("127.0.0.1", 25565, "Raspberry Pi 4 (24H 蝭?賣?璈?")
     except Exception:
-        return {"online": False, "node": "伺服器重啟或維護中", "now": 0, "max": 0, "players": []}
+        return {"online": False, "node": "隡箸??券???蝬剛風銝?, "now": 0, "max": 0, "players": []}
 
 while True:
     with open("/var/www/html/mods/status.json", "w", encoding="utf-8") as f:
         json.dump(query_mc(), f, ensure_ascii=False)
     time.sleep(10)
+

@@ -11,5 +11,5 @@ if errorlevel 1 exit /b 1
 
 timeout /t 5 /nobreak >nul
 
-robocopy "\\YOUR_PI_IP\nas\minecraft\world\playerdata" "D:\mc_aot_pc\world\playerdata" /MIR /R:2 /W:1 /NP
+robocopy "\\YOUR_PI_IP\nas\minecraft\world\playerdata" "D:\mc_aot_pc\world\playerdata" /MIR /Z /R:3 /W:1 /NP
 ssh -i "C:\Users\YOUR_USER\.ssh\id_ed25519" -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL pi@YOUR_PI_IP "~/minecraft_switch.sh handoff_to_pc"

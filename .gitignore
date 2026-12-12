@@ -1,6 +1,5 @@
+﻿*.env
 *.key
 *.pem
-id_ed25519*
-*.jar
-world/
-logs/
+avatars/
+status.json

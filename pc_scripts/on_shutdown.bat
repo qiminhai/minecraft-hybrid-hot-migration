@@ -19,7 +19,7 @@ timeout /t 60 /nobreak >nul
 powershell -ExecutionPolicy Bypass -Command "& 'C:\mc_scripts\send_rcon.ps1' ('say ' + [char]0x00A7 + '6[' + [char]0x00A7 + 'e' + [char]0x7CFB + [char]0x7D71 + [char]0x00A7 + '6] ' + [char]0x00A7 + 'aRaspberry Pi 4 ' + [char]0x00A7 + 'f' + [char]0x5DF2 + [char]0x5B8C + [char]0x5168 + [char]0x5C31 + [char]0x7DD2 + [char]0xFF01 + [char]0x6B63 + [char]0x5728 + [char]0x7121 + [char]0x7E2B + [char]0x8F49 + [char]0x79FB + [char]0x73A9 + [char]0x5BB6 + '...')"
 powershell -ExecutionPolicy Bypass -File "C:\mc_scripts\send_rcon.ps1" "save-all flush"
 timeout /t 1 /nobreak >nul
-robocopy "<PC_SERVER_DIR>\world\playerdata" "\\<PI_IP>\nas\minecraft\world\playerdata" /MIR /R:2 /W:1 /NP
+robocopy "<PC_SERVER_DIR>\world\playerdata" "\\<PI_IP>\nas\minecraft\world\playerdata" /MIR /Z /R:3 /W:1 /NP
 robocopy "<PC_SERVER_DIR>\world" "\\<PI_IP>\nas\minecraft\world" level.dat /R:2 /W:1 /NP
 ssh -i "<YOUR_SSH_KEY_PATH>" -o ConnectTimeout=10 -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL <PI_USER>@<PI_IP> "~/minecraft_switch.sh cutover_to_pi"
 if exist "C:\mc_scripts\replay_chat.ps1" powershell -ExecutionPolicy Bypass -File "C:\mc_scripts\replay_chat.ps1" -Action export
